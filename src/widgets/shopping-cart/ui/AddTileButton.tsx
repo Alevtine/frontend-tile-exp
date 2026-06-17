@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { PlusIcon } from "@heroicons/react/24/solid";
 import { useAppDispatch, useAppSelector } from "@/app/_providers/hooks";
 import { addNewTile, selectCartItems } from "@/entities/cart";
@@ -11,17 +11,31 @@ export function AddTileButton() {
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector(selectCartItems);
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const availableTiles = TILE_CATALOG.filter(
     (tile) => !cartItems.some((item) => item.tileId === tile.id)
   );
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleOutsideClick(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [open]);
 
   if (availableTiles.length === 0 && !open) {
     return null;
   }
 
   return (
-    <div className="mt-2 relative">
+    <div className="mt-2 relative" ref={containerRef}>
       <Button
         variant="terracotta"
         size="sm"

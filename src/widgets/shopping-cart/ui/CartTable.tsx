@@ -44,11 +44,10 @@ export function CartTable() {
             {items.map(({ tileId, quantity, tile }) => (
               <motion.tr
                 key={tileId}
-                layout
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20, height: 0 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.2 }}
                 className="border-b border-cream-border"
               >
                 <td className="py-2 px-1 align-middle">

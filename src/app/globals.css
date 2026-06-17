@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand colors */
+  --color-cream: #f3ebdd;
+  --color-cream-dark: #efe6d5;
+  --color-cream-border: #d4c5a9;
+  --color-navy: #2d3e6c;
+  --color-navy-dark: #1e2d52;
+  --color-terracotta: #c4622d;
+  --color-terracotta-light: #e07a44;
+  --color-olive: #5a7a42;
+  --color-olive-light: #7a9c5a;
+  --color-ochre: #d4a017;
+  --color-ochre-light: #f0b830;
+  --color-brown: #4a2f1a;
+  --color-brown-light: #7a5035;
+  --color-sand: #c9a86c;
+  --color-sand-light: #e8c88a;
+  --color-tile-blue: #4a7ab5;
+  --color-tile-blue-light: #6a9ad5;
+  --color-tile-green: #3a8a5a;
+  --color-tile-red: #c43a2a;
+
+  /* Typography */
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-source-sans);
+
+  /* Spacing extras */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+
+  /* Border radius */
+  --radius-tile: 4px;
+  --radius-card: 6px;
+
+  /* Shadows */
+  --shadow-tile: 2px 2px 0px #4a2f1a40;
+  --shadow-card: 3px 3px 0px #4a2f1a30;
+  --shadow-btn: 3px 3px 0px #4a2f1a50;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Hand-drawn border style */
+@layer utilities {
+  .border-drawn {
+    border: 2px solid theme(--color-brown);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 theme(--color-brown);
+  }
+  .border-drawn-sm {
+    border: 1.5px solid theme(--color-brown);
+    border-radius: 2px;
+    box-shadow: 1px 1px 0 theme(--color-brown);
+  }
+  .border-drawn-navy {
+    border: 2px solid theme(--color-navy);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 theme(--color-navy);
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: theme(--color-cream);
+  color: theme(--color-brown);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
